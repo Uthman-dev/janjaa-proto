@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Janjaruka - Bylaws App</title>
+    
+    <!-- Link to Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    
+    
+</head>
+<body>
+    <!-- -------------------------------------- -->
+    <!-- --- LANDING PAGE --- -->
+    <!-- -------------------------------------- -->
+    <div id="landing-page" class="page-container active">
+        <div class="landing-content">
+            <h1 class="app-logo">JANJARUKA</h1>
+            <p class="app-tagline">Your guide to understanding local bylaws and regulations</p>
+            <img src="icon.svg" alt="Landing" class="hero-img">
+            <button class="start-button" id="startBtn" type="button">Get Started</button>
+        </div>
+    </div>
+
+    <!-- -------------------------------------- -->
+    <!-- --- SIGN IN/UP PAGE --- -->
+    <!-- -------------------------------------- -->
+    <div id="signin-page" class="page-container">
+        <header class="website-header">
+            <div class="logo-container">
+                <h1 class="logo-text">JANJARUKA</h1>
+            </div>
+        </header>
+        
+        <div class="form-container">
+            <div class="form-card">
+                
+                <!-- --- SIGN UP FORM --- -->
+                <div id="signUpForm">
+                    <h2 class="form-title">Create a new account</h2>
+        
+                    <form>
+                        <div class="input-group">
+                            <label class="input-label" for="username">Username</label>
+                            <input type="text" class="form-input" id="username" placeholder="Enter your username" required>
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label" for="email">Email</label>
+                            <input type="email" class="form-input" id="email" placeholder="Enter your email" required>
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label" for="password">Password</label>
+                            <input type="password" class="form-input" id="password" placeholder="Create a password" required>
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label" for="confirm-password">Confirm Password</label>
+                            <input type="password" class="form-input" id="confirm-password" placeholder="Confirm your password" required>
+                        </div>
+        
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="terms" required>
+                            <label for="terms">I agree with the terms and conditions</label>
+                        </div>
+        
+                        <button type="button" class="form-button" id="signup-btn">Sign up</button>
+                    </form>
+                    
+                    <p class="social-divider">or sign up with</p>
+        
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-google"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                    
+                    <p class="footer-link">
+                        Already have an account? 
+                        <a id="showSignIn" class="toggle-link">Sign in</a>
+                    </p>
+                </div>
+
+                <!-- --- SIGN IN FORM (Initially Hidden) --- -->
+                <div id="signInForm" class="hidden">
+                    <h2 class="form-title">Sign in to your account</h2>
+        
+                    <form>
+                        <div class="input-group">
+                            <label class="input-label" for="login-email">Email</label>
+                            <input type="email" class="form-input" id="login-email" placeholder="Enter your email" required>
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label" for="login-password">Password</label>
+                            <input type="password" class="form-input" id="login-password" placeholder="Enter your password" required>
+                        </div>
+        
+                        <button type="button" class="form-button" id="signin-btn">Sign in</button>
+                    </form>
+                    
+                    <p class="social-divider">or sign in with</p>
+        
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-google"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                    
+                    <p class="footer-link">
+                        Don't have an account? 
+                        <a id="showSignUp" class="toggle-link">Sign up</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- -------------------------------------- -->
+    <!-- --- INTRODUCTION PAGE --- -->
+    <!-- -------------------------------------- -->
+    <div id="intro-page" class="page-container">
+        <header class="page-header">
+            <h1 class="header-logo-text">JANJARUKA</h1>
+        </header>
+        
+        <main class="intro-card">
+            <h2>Welcome to Janjaruka</h2>
+            <p>Janjaruka is your comprehensive guide to understanding and navigating local bylaws and regulations. Our app provides clear, accessible information about rules in your area, helping you stay informed and compliant.</p>
+            <p>Explore different categories, save your favorite bylaws, and get answers to common questions. Make the most of your community by understanding the rules that shape it.</p>
+        </main>
+        
+        <button type="button" class="continue-button" id="intro-continue-btn">Continue</button>
+    </div>
+
+    <!-- -------------------------------------- -->
+    <!-- --- LOCALE SELECTION PAGE --- -->
+    <!-- -------------------------------------- -->
+    <div id="locale-page" class="page-container">
+        <div class="main-content">
+            <h1 class="page-title">Select Your Region</h1>
+
+            <div class="search-container">
+                <input type="text" id="searchInput" class="search-input" placeholder="Search for your county">
+                <i class="fas fa-search search-icon"></i>
+            </div>
+
+            <!-- County Map Image (will be hidden on search) -->
+            <div id="mapContainer" class="map-container">
+                <img src="Color.svg" alt="Map of 47 Kenyan Counties" class="map-image">
+            </div>
+
+            <!-- Previous Locations Section (will be renamed/hidden based on search state) -->
+            <h3 id="locationsTitle" class="locations-title">Previous Locations</h3>
+            
+            <div class="locations-scroll-container">
+                <!-- This is where the county list will be rendered -->
+                <div id="locationList">
+                    <!-- Content will be injected by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Sticky Footer Button -->
+        <footer class="footer-bar">
+            <button type="button" class="select-button" id="locale-select-btn">
+                Select Region
+                <span class="select-button-arrow"><i class="fas fa-chevron-right"></i></span>
+            </button>
+        </footer>
+    </div>
+
+    <!-- -------------------------------------- -->
+    <!-- --- CATEGORIES PAGE --- -->
+    <!-- -------------------------------------- -->
+    <div id="categories-page" class="page-container">
+        <div class="desktop-container">
+            <!-- -------------------------------------- -->
+            <!-- --- PAGE 1: CATEGORIES --- -->
+            <!-- -------------------------------------- -->
+            <div id="page-categories" class="page-view active">
+                <header class="header-bar">
+                    <i class="fas fa-arrow-left header-icon left" id="categories-back-btn"></i>
+                    
+                    <span class="header-title">CATEGORIES</span>
+
+                    <i class="fas fa-bars header-icon right" id="menu-open-btn"></i>
+                </header>
+
+                <div class="categories-grid">
+                    <div class="category-card" data-category="General">
+                        <i class="fas fa-globe-americas category-icon"></i> 
+                        <span class="category-name">General</span>
+                    </div>
+
+                    <div class="category-card" data-category="Hawking">
+                        <i class="fas fa-store-alt category-icon"></i> 
+                        <span class="category-name">Hawking</span>
+                    </div>
+
+                    <div class="category-card" data-category="Parking">
+                        <i class="fas fa-parking category-icon"></i> 
+                        <span class="category-name">Parking</span>
+                    </div>
+
+                    <div class="category-card" data-category="Solid Waste">
+                        <i class="fas fa-trash-alt category-icon"></i> 
+                        <span class="category-name">Solid Waste</span>
+                    </div>
+
+                    <div class="category-card" data-category="Offenses">
+                        <i class="fas fa-exclamation-triangle category-icon"></i> 
+                        <span class="category-name">Offenses</span>
+                    </div>
+
+                    <div class="category-card" data-category="Information">
+                        <i class="fas fa-question-circle category-icon"></i> 
+                        <span class="category-name">Information</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- -------------------------------------- -->
+            <!-- --- PAGE 2: CATEGORY DETAIL (GENERAL) --- -->
+            <!-- -------------------------------------- -->
+            <div id="page-detail" class="page-view">
+                
+                <header class="header-bar">
+                    <i class="fas fa-arrow-left header-icon left" id="detail-back-btn"></i>
+                    <span class="header-title" id="detail-page-title">GENERAL</span>
+                    <i class="fas fa-bars header-icon right" id="detail-menu-btn"></i>
+                </header>
+                
+                <div class="category-detail-content">
+                    
+                    <div class="category-detail-header">
+                        <span class="category-detail-title">General Bylaws</span>
+                    </div>
+                    
+                    <i class="fas fa-globe-americas detail-large-icon"></i>
+
+                    <ul class="category-bylaw-list">
+                        <li class="bylaw-item">
+                            <div class="bylaw-number">1</div>
+                            <div class="bylaw-text">Making any kind of noise on the streets that may cause disturbance to residents.</div>
+                            <div class="bylaw-actions">
+                                <i class="far fa-comment-dots action-icon" title="Comment"></i>
+                                <i class="far fa-flag action-icon" title="Report"></i>
+                                <i class="fab fa-twitter action-icon" title="Share on Twitter"></i>
+                                <i class="fab fa-facebook-f action-icon" title="Share on Facebook"></i>
+                                <i class="fas fa-share-alt action-icon" title="Share"></i>
+                            </div>
+                        </li>
+                        
+                        <li class="bylaw-item">
+                            <div class="bylaw-number">2</div>
+                            <div class="bylaw-text">Committing any act contrary to public decency in public spaces.</div>
+                            <div class="bylaw-actions">
+                                <i class="far fa-comment-dots action-icon" title="Comment"></i>
+                                <i class="far fa-flag action-icon" title="Report"></i>
+                                <i class="fab fa-twitter action-icon" title="Share on Twitter"></i>
+                                <i class="fab fa-facebook-f action-icon" title="Share on Facebook"></i>
+                                <i class="fas fa-share-alt action-icon" title="Share"></i>
+                            </div>
+                        </li>
+                        
+                        <li class="bylaw-item">
+                            <div class="bylaw-number">3</div>
+                            <div class="bylaw-text">Defecating or urinating on a street or any other public space.</div>
+                            <div class="bylaw-actions">
+                                <i class="far fa-comment-dots action-icon" title="Comment"></i>
+                                <i class="far fa-flag action-icon" title="Report"></i>
+                                <i class="fab fa-twitter action-icon" title="Share on Twitter"></i>
+                                <i class="fab fa-facebook-f action-icon" title="Share on Facebook"></i>
+                                <i class="fas fa-share-alt action-icon" title="Share"></i>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- -------------------------------------- -->
+            <!-- --- PAGE 3: PROFILE --- -->
+            <!-- -------------------------------------- -->
+            <div id="page-profile" class="page-view">
+                <div class="profile-container">
+                    
+                    <div class="profile-header">
+                        <i class="fas fa-arrow-left profile-back-btn" id="profile-back-btn"></i>
+                        <span class="profile-title">Profile</span>
+                    </div>
+
+                    <div class="profile-image-wrapper">
+                        <div class="profile-image-outer-ring">
+                            <img class="profile-image" 
+                                 src="https://placehold.co/200x200/012f56/ffffff?text=User+Photo" 
+                                 alt="User Profile Image">
+                        </div>
+                        <div class="profile-image-inner-circle">
+                            <i class="fas fa-pencil-alt profile-edit-icon"></i>
+                        </div>
+                    </div>
+
+                    <div class="profile-name">Liz Kilili</div>
+                    <div class="profile-email">lizkilili@gmail.com</div>
+
+                    <div class="profile-socials-card">
+                        <div class="socials-title">Connect Social Accounts</div>
+                        
+                        <ul class="socials-list">
+                            <li class="social-item">
+                                <span class="social-name">
+                                    <i class="fab fa-google social-icon icon-google"></i>
+                                    Google
+                                </span>
+                                <span class="social-connect-btn">Connect</span>
+                            </li>
+                            
+                            <li class="social-item">
+                                <span class="social-name">
+                                    <i class="fab fa-facebook-f social-icon icon-facebook"></i>
+                                    Facebook
+                                </span>
+                                <span class="social-connect-btn">Connect</span>
+                            </li>
+                            
+                            <li class="social-item">
+                                <span class="social-name">
+                                    <i class="fab fa-twitter social-icon icon-twitter"></i>
+                                    Twitter
+                                </span>
+                                <span class="social-connect-btn">Connect</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Overlay -->
+        <div class="menu-overlay" id="menu-overlay">
+            <div class="menu-panel">
+                
+                <div class="menu-header">
+                    <i class="fas fa-arrow-left menu-back-icon" id="menu-close-btn"></i>
+                    <span class="menu-title">Menu</span>
+                    <div></div>
+                </div>
+
+                <ul class="menu-links">
+                    <li class="menu-link-item" data-target="page-categories">
+                        <i class="far fa-bell menu-link-icon"></i>
+                        <span class="menu-link-text">Notifications</span>
+                    </li>
+                    <li class="menu-link-item" data-target="page-categories">
+                        <i class="far fa-star menu-link-icon"></i>
+                        <span class="menu-link-text">Favourites</span>
+                    </li>
+                    <li class="menu-link-item" data-target="page-categories">
+                        <i class="fas fa-cog menu-link-icon"></i>
+                        <span class="menu-link-text">Settings</span>
+                    </li>
+                    <li class="menu-link-item" data-target="page-profile" id="menu-profile-link">
+                        <i class="far fa-smile-wink menu-link-icon"></i>
+                        <span class="menu-link-text">Profile</span>
+                    </li>
+                </ul>
+
+                <div class="menu-divider"></div>
+
+                <ul class="menu-info-links">
+                    <li class="menu-info-link-item">Terms of Use</li>
+                    <li class="menu-info-link-item">Privacy Policy</li>
+                    <li class="menu-info-link-item">About Janjaruka</li>
+                    <li class="menu-info-link-item">Contact Us</li>
+                </ul>
+
+            </div>
+        </div>
+    </div>
+
+   <script src="script.js"></script>
+</body>
+</html>
